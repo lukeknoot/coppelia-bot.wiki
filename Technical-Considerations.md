@@ -1,3 +1,5 @@
+# Technical Considerations
+
 There are two sites to be aware of
 - Sydney Dance Company (SDC) - www.sydneydancecompany.com
 - Mind Body Online (MBO) - mindbodyonline.com

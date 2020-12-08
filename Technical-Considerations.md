@@ -1,0 +1,33 @@
+There are two sites to be aware of
+- Sydney Dance Company (SDC) - www.sydneydancecompany.com
+- Mind Body Online (MBO) - mindbodyonline.com
+
+MBO provides user management and cart functionality for SDC. The typical booking flow is
+1. User finds class on SDC
+2. User presses book
+3. User is shown iFrame from MBO
+4. User logs into MBO
+5. User has item in cart that they booked
+6. User checks out via MBO
+
+There are a few possible states that a class can be in on the SDC website.
+- Directly bookable (class has spots)
+- Waitlist (class is full)
+- Not bookable (either waitlist is full or class hasn't been open for booking yet)
+
+The ID of a waitlisted class is different to the ID of a booked class so we can't rely on the ID in the HTML of the MBO page to determine whether we have a certain class booked or not. We assume that a class is already booked if the start time of a class in the schedule is the same as a start time of a class in the available class list.
+
+Submitting a form requires a CSRF token from the form.
+
+MBO provides 302 redirects for every successful request (argh).
+
+A cookie is given to the user immediately on page load rather than on sign-in. The sign-in session is just associated to that cookie.
+
+The schedule page can timeout meaning we THINK we aren't already booked into a class but we actually are, which could put us back on the end of the waitlist if we checkout? Undetermined.
+
+We'd like to ensure that we have enough vouchers to book with to avoid going through checkout and failing. This can be found via the "passes" page.
+
+## Error Cases
+- HTML changes from what we expect
+- No more vouchers 
+- Site is down

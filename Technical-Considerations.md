@@ -26,6 +26,17 @@ Some other considerations
 - The schedule page can timeout meaning we THINK we aren't already booked into a class but we actually are, which could put us back on the end of the waitlist if we checkout? Undetermined.
 - We'd like to ensure that we have enough vouchers to book with to avoid going through checkout and failing. This can be found via the "passes" page.
 
+## General Logic
+If no cookies
+- Load signin page
+- Extract auth token and cookies
+- Sign-in with auth token and cookies
+  
+If we've saved cookies
+- Load classes for ballet / beginner / all time (so can see following tuesday if at end of month because they only support week / month)
+- Load schedule
+- If not booked in for Tuesday or Friday, attempt to book, otherwise ignore
+
 ## Error Cases
 - HTML changes from what we expect
 - No more vouchers 

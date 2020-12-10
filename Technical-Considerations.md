@@ -19,15 +19,12 @@ There are a few possible states that a class can be in on the SDC website.
 
 The ID of a waitlisted class is different to the ID of a booked class so we can't rely on the ID in the HTML of the MBO page to determine whether we have a certain class booked or not. We assume that a class is already booked if the start time of a class in the schedule is the same as a start time of a class in the available class list.
 
-Submitting a form requires a CSRF token from the form.
-
-MBO provides 302 redirects for every successful request (argh).
-
-A cookie is given to the user immediately on page load rather than on sign-in. The sign-in session is just associated to that cookie.
-
-The schedule page can timeout meaning we THINK we aren't already booked into a class but we actually are, which could put us back on the end of the waitlist if we checkout? Undetermined.
-
-We'd like to ensure that we have enough vouchers to book with to avoid going through checkout and failing. This can be found via the "passes" page.
+Some other considerations
+- Submitting a form requires a CSRF token from the form.
+- MBO provides 302 redirects for every successful request (argh). STTP returns non 200 in a `Left`.
+- A cookie is given to the user immediately on page load rather than on sign-in. The sign-in session is just associated to that cookie.
+- The schedule page can timeout meaning we THINK we aren't already booked into a class but we actually are, which could put us back on the end of the waitlist if we checkout? Undetermined.
+- We'd like to ensure that we have enough vouchers to book with to avoid going through checkout and failing. This can be found via the "passes" page.
 
 ## Error Cases
 - HTML changes from what we expect

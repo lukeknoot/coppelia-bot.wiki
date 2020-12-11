@@ -42,3 +42,5 @@ If we've saved cookies
 - HTML changes from what we expect
 - No more vouchers 
 - Site is down
+- Sign-in fails
+- Schedule loading times out

@@ -2,7 +2,7 @@
 
 There are two sites to be aware of
 - Sydney Dance Company (SDC) - www.sydneydancecompany.com
-- Mind Body Online (MBO) - mindbodyonline.com
+- Mind Body Online (MBO) - www.mindbodyonline.com
 
 MBO provides user management and cart functionality for SDC. The typical booking flow is
 1. User finds class on SDC

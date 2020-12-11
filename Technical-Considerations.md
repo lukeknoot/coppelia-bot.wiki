@@ -25,6 +25,7 @@ Some other considerations
 - A cookie is given to the user immediately on page load rather than on sign-in. The sign-in session is just associated to that cookie.
 - The schedule page can timeout meaning we THINK we aren't already booked into a class but we actually are, which could put us back on the end of the waitlist if we checkout? Undetermined.
 - We'd like to ensure that we have enough vouchers to book with to avoid going through checkout and failing. This can be found via the "passes" page.
+- The only way to detect a failed sign-in is via the body of the 200 OK response which based on the existing cookie used to sign-in, will show a message such as "The email and password you entered don't match" (url encoded).
 
 ## General Logic
 If no cookies

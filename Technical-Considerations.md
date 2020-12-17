@@ -34,7 +34,7 @@ If no cookies
 - Sign-in with auth token and cookies
   
 If we've saved cookies
-- Load classes for ballet / beginner / all time (so can see following tuesday if at end of month because they only support week / month)
+- Load classes for ballet / beginner / all time (so can see following Tuesday if at end of month because they only support week / month)
 - Load schedule
 - If not booked in for Tuesday or Friday, attempt to book, otherwise ignore
 
@@ -44,3 +44,6 @@ If we've saved cookies
 - Site is down
 - Sign-in fails
 - Schedule loading times out
+
+## TODO
+- Handle no more vouchers case. Bot will currently add to cart but fail to checkout every time. The failure to checkout isn't obvious either as we always get a 302 redirect in every case. The differentiating factor is that our 302 in the failure case goes to https://cart.mindbodyonline.com/sites/3173/cart/select_service where it provides a list of vouchers to buy which is probably the most reliable indicator. If we get redirected to this we can assume it has failed. Naively could notify once that vouchers are all out and hold state until vouchers are refilled, at which point it can clear state and try again.
